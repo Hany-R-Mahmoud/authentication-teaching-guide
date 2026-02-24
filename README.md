@@ -87,6 +87,19 @@ A comprehensive guide explaining the critical distinction between network-level 
 
 [→ Explore Network Errors Guide](./Random/network-level-failures-vs-http-errors/)
 
+#### [Onion Layer Architecture](./Random/onion-layer-architecture/)
+
+A practical guide to building reusable UI components through layered prop passthrough and style merging, with complete TypeScript examples from primitive to domain-specific components.
+
+**What's Inside:**
+- Onion-layer mental model for component composition
+- Prop passthrough and class/style merge patterns
+- Four-layer Button family example (BaseButton → SubmitButton)
+- Ref-forwarding pattern across wrapping layers
+- Type-safe inheritance using ComponentPropsWithoutRef
+
+[→ Explore Onion Layer Architecture](./Random/onion-layer-architecture/)
+
 [→ Browse All Random Topics](./Random/)
 
 ---
@@ -197,6 +210,7 @@ This repository follows these principles:
 - [HTTP Client Configuration & Axios Setup](./http-client-configuration/)
 - [Unit Testing Guide](./unit-testing/)
 - [Network-Level Failures vs HTTP Errors](./Random/network-level-failures-vs-http-errors/)
+- [Onion Layer Architecture](./Random/onion-layer-architecture/)
 - [Random Topics](./Random/)
 - [Repository Issues](https://github.com/Hany-R-Mahmoud/continuous-software-education/issues)
 - [Repository Discussions](https://github.com/Hany-R-Mahmoud/continuous-software-education/discussions)
