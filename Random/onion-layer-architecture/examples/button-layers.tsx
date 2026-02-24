@@ -1,16 +1,15 @@
 import React from 'react';
-import clsx from 'clsx';
 
-interface BaseButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  className?: string;
-}
+interface BaseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+
+const mergeClassNames = (...classes: Array<string | undefined>): string =>
+  classes.filter(Boolean).join(' ');
 
 export const BaseButton = React.forwardRef<HTMLButtonElement, BaseButtonProps>(
   ({ className, ...rest }, ref) => (
     <button
       ref={ref}
-      className={clsx('focus:outline-none focus:ring-2', className)}
+      className={mergeClassNames('focus:outline-none focus:ring-2', className)}
       {...rest}
     />
   )
@@ -20,7 +19,8 @@ BaseButton.displayName = 'BaseButton';
 type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends React.ComponentPropsWithoutRef<typeof BaseButton> {
+export interface ButtonProps
+  extends React.ComponentPropsWithoutRef<typeof BaseButton> {
   variant?: Variant;
   size?: Size;
 }
@@ -41,7 +41,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', className, ...rest }, ref) => (
     <BaseButton
       ref={ref}
-      className={clsx(
+      className={mergeClassNames(
         'rounded-md font-medium transition-colors',
         variantStyles[variant],
         sizeStyles[size],
@@ -53,44 +53,50 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
-interface IconButtonProps extends React.ComponentPropsWithoutRef<typeof Button> {
+export interface IconButtonProps
+  extends React.ComponentPropsWithoutRef<typeof Button> {
   icon: React.ReactNode;
   iconPosition?: 'left' | 'right';
 }
 
-export const IconButton = ({
-  icon,
-  iconPosition = 'left',
-  children,
-  className,
-  ...rest
-}: IconButtonProps): React.JSX.Element => (
-  <Button className={clsx('inline-flex items-center gap-2', className)} {...rest}>
-    {iconPosition === 'left' && icon}
-    {children}
-    {iconPosition === 'right' && icon}
-  </Button>
+export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
+  ({ icon, iconPosition = 'left', children, className, ...rest }, ref) => (
+    <Button
+      ref={ref}
+      className={mergeClassNames('inline-flex items-center gap-2', className)}
+      {...rest}
+    >
+      {iconPosition === 'left' && icon}
+      {children}
+      {iconPosition === 'right' && icon}
+    </Button>
+  )
 );
+IconButton.displayName = 'IconButton';
 
-interface SubmitButtonProps
-  extends React.ComponentPropsWithoutRef<typeof IconButton> {
+export interface SubmitButtonProps
+  extends Omit<React.ComponentPropsWithoutRef<typeof IconButton>, 'icon'> {
   loading?: boolean;
+  icon?: React.ReactNode;
 }
 
 const Spinner = (): React.JSX.Element => <span className="animate-spin">⏳</span>;
 const SaveIcon = (): React.JSX.Element => <span>💾</span>;
 
-export const SubmitButton = ({
-  loading,
-  children = 'Save',
-  ...rest
-}: SubmitButtonProps): React.JSX.Element => (
-  <IconButton
-    icon={loading ? <Spinner /> : <SaveIcon />}
-    disabled={loading}
-    aria-busy={loading}
-    {...rest}
-  >
-    {loading ? 'Saving...' : children}
-  </IconButton>
+export const SubmitButton = React.forwardRef<
+  HTMLButtonElement,
+  SubmitButtonProps
+>(
+  ({ loading, children = 'Save', disabled, icon, ...rest }, ref) => (
+    <IconButton
+      ref={ref}
+      {...rest}
+      icon={loading ? <Spinner /> : (icon ?? <SaveIcon />)}
+      disabled={Boolean(loading) || Boolean(disabled)}
+      aria-busy={loading}
+    >
+      {loading ? 'Saving...' : children}
+    </IconButton>
+  )
 );
+SubmitButton.displayName = 'SubmitButton';
